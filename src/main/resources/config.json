@@ -1,0 +1,22 @@
+{
+  "name": "test",
+  "source": {
+    "type": "file",
+    "path": "src/main/resources/test.csv"
+  },
+  "sink": {
+    "type": "file",
+    "path": "src/main/resources/sink.csv"
+  },
+  "dataUnitList": [
+    {
+      "name": "5s_min_line",
+      "filter": "true",
+      "group_by": ["cfrnid"],
+      "key_by": ["cfrnid"],
+      "agg": "min",
+      "expr": "credit_line + 100000",
+      "time_window": "5s"
+    }
+  ]
+}
